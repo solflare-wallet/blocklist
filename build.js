@@ -5,13 +5,6 @@ const axios = require('axios');
 
 
 ;(async () => {
-    const remoteBlocklist = yaml.load((await axios.get('https://raw.githubusercontent.com/phantom/blocklist/master/blocklist.yaml')).data).map((item) => { 
-        return item.url || null;
-    }).filter(Boolean);
-    const remoteNftBlocklist = yaml.load((await axios.get('https://raw.githubusercontent.com/phantom/blocklist/master/nft-blocklist.yaml')).data).map((item) => {
-        return item.mint || null;
-    }).filter(Boolean);
-
     // mallow verified collections: flat array of collection addresses (legacy collection mints and
     // MPL Core collections). Appended to the whitelist only; the allowlist subtraction below stays
     // local so a third-party list can never unblock anything. Sorted so the content hash only
@@ -81,8 +74,8 @@ const axios = require('axios');
         }
     })
 
-    const combinedBlocklist = [...new Set([...remoteBlocklist, ...localBlocklist])];
-    const combinedNftBlocklist = [...new Set([...remoteNftBlocklist, ...localNftBlocklist])];
+    const combinedBlocklist = [...new Set(localBlocklist)];
+    const combinedNftBlocklist = [...new Set(localNftBlocklist)];
 
     const nftAllowlistSet = new Set(localNftAllowlist);
 
