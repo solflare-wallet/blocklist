@@ -5,10 +5,10 @@ const axios = require('axios');
 
 
 ;(async () => {
-    const remoteBlocklist = yaml.load((await axios.get('https://raw.githubusercontent.com/phantom/blocklist/master/blocklist.yaml')).data).map((item) => { 
+    const snapshotBlocklist = yaml.load(fs.readFileSync('./lists/blocklist-snapshot.yaml', 'utf8')).map((item) => {
         return item.url || null;
     }).filter(Boolean);
-    const remoteNftBlocklist = yaml.load((await axios.get('https://raw.githubusercontent.com/phantom/blocklist/master/nft-blocklist.yaml')).data).map((item) => {
+    const snapshotNftBlocklist = yaml.load(fs.readFileSync('./lists/nft-blocklist-snapshot.yaml', 'utf8')).map((item) => {
         return item.mint || null;
     }).filter(Boolean);
 
@@ -81,8 +81,8 @@ const axios = require('axios');
         }
     })
 
-    const combinedBlocklist = [...new Set([...remoteBlocklist, ...localBlocklist])];
-    const combinedNftBlocklist = [...new Set([...remoteNftBlocklist, ...localNftBlocklist])];
+    const combinedBlocklist = [...new Set([...snapshotBlocklist, ...localBlocklist])];
+    const combinedNftBlocklist = [...new Set([...snapshotNftBlocklist, ...localNftBlocklist])];
 
     const nftAllowlistSet = new Set(localNftAllowlist);
 
